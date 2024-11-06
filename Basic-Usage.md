@@ -17,6 +17,23 @@ dog = Animal:new("Bark!")
 dog:makeSound()
 ```
 
+## LowerClass.type()
+Takes in a single argument and return the type of the passed argument.
+
+```lua
+local Animal = LowerClass("Animal")
+local dog = Animal()
+
+-- If a class is passed in, always returns "Class"
+print(LowerClass.type(Animal)) -- "Class"
+
+-- If an instance is passed in, returns the name of the class
+print(LowerClass.type(dog)) -- "Animal"
+
+-- If anything else is passed in, returns Lua's type()
+print(LowerClass.type(5)) -- "number"
+```
+
 # Inheritance
 ```lua
 -- Single Inheritance
