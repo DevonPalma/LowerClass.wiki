@@ -117,7 +117,7 @@ myDog:walk()
 -- The return value does have to be a proper table mixin though.
 
 local function WalkMixin(cls)
-  if cls.name == Dog then
+  if cls.name == "Dog" then
     return {
       walk = function()
         print("A dog is walking")
