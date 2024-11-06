@@ -111,6 +111,29 @@ local myDog = Dog()
 myDog:walk()
 ```
 
+### Functional Mixins
+```lua
+-- Mixins can be a function, the only arg passed to them will be the object mixing in. The return value does have to be a proper table mixin though.
+
+local function WalkMixin(cls)
+  if cls == Dog then
+    return {
+      walk = function()
+        print("A dog is walking")
+      end
+    }
+  else
+    return {
+      walk = function()
+        print("Something is walking")
+      end
+    }
+  end
+end
+
+local Dog = LowerClass("Dog", WalkMixin)
+```
+
 # Include
 Include is the foundation for Mixins and Inheritance
 
