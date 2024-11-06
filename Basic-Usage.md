@@ -49,7 +49,9 @@ function Dog:__init()
 end
 ```
 
-### - is() - Checks if an object/class inherits a class
+## Class:is(<Class>) / Instance:is(<Class>)
+Checks if an object/class inherits a class
+
 ```lua
 
 local Dog = LowerClass("Dog", Animal)
