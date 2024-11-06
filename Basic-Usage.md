@@ -70,7 +70,6 @@ end
 # Note on "Static"
 Unlike MiddleClass, LowerClass does not support the idea of "static" methods. Simply put when you define a function for a class, it is immediately accessible by both the class, inheriting classes, and any objects inheriting this class.
 
-
 ```lua
 local Dog = LowerClass("Dog")
 
@@ -155,5 +154,66 @@ Dog:include(WalkMixin)
 -- Object Include() can only include "mixins"
 local myDog = Dog()
 myDog:include(WalkMixin)
+```
+
+# Variable Propegation
+The "most complex" part of LowerClass (and MiddleClass as well) is how variables are propegated.
+
+To best understand how they are propegated, it is easiest to look at an example:
+
+```lua
+local ClassA = LowerClass("ClassA")
+local ClassB = LowerClass("ClassB", ClassA)
+local objA = ClassA()
+local objB = ClassB()
+
+-- prints the value of .val for ClassA, ClassB, objA, and objB
+local function printer()
+  print("CA=" .. tostring(ClassA.val) .. ", " 
+    .. "CB=" .. tostring(ClassB.val) .. ", " 
+    .. "OA=" .. tostring(objA.val) .. ", "  
+    .. "OB=" .. tostring(objB.val))
+end
+-- Val hasn't been set anywhere, so all values will be nil
+printer() -- CA=nil, CB=nil, OA=nil, OB=nil
+
+-- When we set ClassA.val to 1, it will propegate to ClassB and all sub objects
+ClassA.val = 1
+printer() -- CA=1, CB=1, OA=1, OB=1
+
+-- Resetting the val back to nil, will again propegate it all the way through
+ClassA.val = nil
+printer() -- CA=nil, CB=nil, OA=nil, OB=nil
+
+-- Setting ClassB.val will only propegate it to classes and objects that inherit from ClassB
+ClassB.val = 4
+printer() -- CA=nil, CB=1, OA=nil, OB=1
+
+-- Setting objB will only apply to objB as it's not a class.
+objB.val = 10
+printer() -- CA=nil, CB=1, OA=nil, OB=10
+
+-- Setting ClassB back to nil, will ensure any objects inheriting val from it will also go back to nil
+-- But objB.val is already set to 10, so it inherits it properly
+ClassB.val = nil
+printer() -- CA=nil, CB=nil, OA=nil, OB=10
+
+-- Here we remove val from objB, meaing objB will revert to inheriting from ClassB
+-- Then we set ClassA and ClassB to their own unique values, and we can see that their
+-- objects inherit from them.
+objB.val = nil
+ClassA.val = 10
+ClassB.val = 4
+printer() -- CA=10, CB=4, OA=10, OB=4
+
+-- Due to this behavior, we can actually do a really cool thing where we setup a class to have
+-- val as a function, that will set val for us.
+ClassA.val = function(self, val)
+   self.val = val
+end
+ClassB.val = nil
+objB:val(5)
+printer() -- CA=<function>, CB=<function>, OA=<function>, OB=5
+
 ```
 
