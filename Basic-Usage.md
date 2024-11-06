@@ -130,7 +130,7 @@ end
 local Dog = LowerClass("Dog", WalkMixin)
 ```
 
-# Include
+# Class:include(...: class|mixin) and Instance:include(...: mixin)
 Include is the foundation for Mixins and Inheritance
 
 For example: when you call LowerClass(<name>, ...), all args outside of name are simply passed to Include.
