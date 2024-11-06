@@ -44,29 +44,6 @@ local myDog = Dog()
 print(myDog:is(Animal)) -- true
 ```
 
-
-
-# Custom type function
-```lua
-function type(obj)
-  if type(obj) ~= "table" then
-    return type(obj)
-  end
-
-  -- For an instance, obj.class is a pointer to it's class.
-  if obj.class then
-    return obj.class.name
-  end
-
-  -- For a class, the class name is stored under `class.name`.
-  if obj.name then
-    return "Class"
-  end
-
-  return "table"
-end
-```
-
 # Note on "Static"
 Unlike MiddleClass, LowerClass does not support the idea of "static" methods. Simply put when you define a function for a class, it is immediately accessible by both the class, inheriting classes, and any objects inheriting this class.
 
